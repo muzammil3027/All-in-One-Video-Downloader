@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} - SnapSave{% endblock %}
+{% block description %}{{ page.desc }}{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <div style="margin-bottom: 40px;">
+            <div style="font-size: 48px; margin-bottom: 15px; color: {{ page.color }}">
+                <i class="fab {{ page.icon }}"></i>
+            </div>
+            <h1 class="hero-title" style="font-size: 42px;">{{ page.name }} Downloader</h1>
+            <p class="hero-sub">Save {{ page.name }} videos in HD, Full HD, or 4K instantly.</p>
+        </div>
+
+        <div class="downloader-box">
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <i class="fas fa-link input-icon"></i>
+                    <input type="text" id="urlInput" placeholder="Paste {{ page.name }} video link here..." data-key="{{ key }}">
+                    <button class="btn-paste" onclick="pasteClipboard()">
+                        <i class="fas fa-paste"></i> Paste
+                    </button>
+                </div>
+                <button class="btn-main" id="analyzeBtn" onclick="analyzeUrl()">
+                    Download
+                </button>
+            </div>
+        </div>
+        
+        <div id="statusMsg" style="margin-top: 20px; color: #EF4444; font-weight: 600; min-height: 24px;"></div>
+
+        <div id="resultBox" class="result-container" style="display:none;">
+            <div class="video-card">
+                <div class="video-header">
+                    <div class="video-thumb">
+                        <i class="fas fa-play" style="color:{{ page.color }}"></i>
+                    </div>
+                    <div class="video-info">
+                        <h3 id="videoTitle">Loading Title...</h3>
+                        <span id="videoDuration">Ready to download</span>
+                    </div>
+                </div>
+                <div id="formatList" class="format-list">
+                    </div>
+            </div>
+        </div>
+
+        <div id="queueList" class="result-container"></div>
+    </div>
+</section>
+
+<section style="background: white; padding: 60px 0; border-top: 1px solid var(--border-color);">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px;">
+            <div>
+                <h2 style="font-size: 28px; font-weight: 800; margin-bottom: 24px;">How to use?</h2>
+                <div style="display: flex; gap: 20px; flex-direction: column;">
+                    {% for step in page.steps %}
+                    <div style="display: flex; gap: 16px;">
+                        <div style="background: var(--primary-light); color: var(--primary-dark); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">{{ loop.index }}</div>
+                        <p style="margin: 4px 0 0; color: var(--text-muted);">{{ step }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div>
+                <h2 style="font-size: 28px; font-weight: 800; margin-bottom: 24px;">FAQ</h2>
+                {% for q, a in page.faq %}
+                <div style="border-bottom: 1px solid #eee; padding: 16px 0;">
+                    <div style="font-weight: 600; cursor: pointer; display: flex; justify-content: space-between;" onclick="toggleFaq(this)">
+                        {{ q }} <i class="fas fa-plus" style="font-size: 12px; color: var(--primary);"></i>
+                    </div>
+                    <div class="faq-a" style="display: none; padding-top: 12px; color: var(--text-muted); font-size: 14px;">{{ a }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

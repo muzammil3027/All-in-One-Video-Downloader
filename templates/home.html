@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}SnapSave - Universal Video Downloader{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <h1 class="hero-title">
+            Download Videos <br>
+            <span>Without Limits</span>
+        </h1>
+        <p class="hero-sub">
+            The all-in-one tool to save 4K, HD, and MP4 videos from 
+            Facebook, Instagram, TikTok, and 20+ other platforms instantly.
+        </p>
+    </div>
+</section>
+
+<section class="grid-section">
+    <div class="container">
+        <div style="margin-bottom: 40px;">
+            <h2 style="font-size: 24px; font-weight: 700;">Supported Platforms</h2>
+        </div>
+        <div class="tools-grid">
+            {% for key, data in platforms.items() %}
+            <a href="/{{ key }}" class="tool-card">
+                <div class="tool-icon" style="color: {{ data.color }}; background: {{ data.color }}15;">
+                    <i class="fab {{ data.icon }}"></i>
+                </div>
+                <h3>{{ data.name }}</h3>
+                <p>Download reels, stories, and videos from {{ data.name }} in high quality.</p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section style="background: white; padding: 80px 0; border-top: 1px solid #eee;">
+    <div class="container" style="text-align: center; max-width: 800px;">
+        <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 20px;">Why SnapSave?</h2>
+        <p style="color: #666; font-size: 18px; margin-bottom: 50px;">
+            We built SnapSave to be the fastest, safest, and most user-friendly downloader on the web.
+        </p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: left;">
+            <div>
+                <div style="width: 50px; height: 50px; background: #E8F5E9; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 24px; margin-bottom: 15px;">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 style="font-size: 18px; font-weight: 700;">Lightning Fast</h3>
+                <p style="font-size: 14px; color: #666;">Optimized servers ensure your downloads start instantly.</p>
+            </div>
+            <div>
+                <div style="width: 50px; height: 50px; background: #E3F2FD; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #2196F3; font-size: 24px; margin-bottom: 15px;">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 style="font-size: 18px; font-weight: 700;">100% Secure</h3>
+                <p style="font-size: 14px; color: #666;">No logs, no tracking. Your privacy is our priority.</p>
+            </div>
+            <div>
+                <div style="width: 50px; height: 50px; background: #FFF3E0; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #FF9800; font-size: 24px; margin-bottom: 15px;">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <h3 style="font-size: 18px; font-weight: 700;">Smart Convert</h3>
+                <p style="font-size: 14px; color: #666;">Automatic conversion to MP4 and MP3 compatible formats.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
